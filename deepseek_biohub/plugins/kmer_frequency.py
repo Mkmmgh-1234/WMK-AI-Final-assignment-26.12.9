@@ -75,8 +75,21 @@ class KmerFrequencyPlugin(BioPlugin):
                 },
                 "required": ["total_kmers", "most_common", "max_frequency"],
             },
+            "global_top": {
+                "type": "array",
+                "description": "全部序列合并统计后的高频 k-mer（用于绘图）",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "kmer": {"type": "string"},
+                        "count": {"type": "integer", "xRange": "count"},
+                        "frequency": {"type": "number", "xRange": "frequency"},
+                    },
+                    "required": ["kmer", "count", "frequency"],
+                },
+            },
         },
-        "required": ["k", "results", "summary"],
+        "required": ["k", "results", "summary", "global_top"],
     }
 
     def run(
@@ -120,6 +133,11 @@ class KmerFrequencyPlugin(BioPlugin):
             "most_common": mc_kmer,
             "max_frequency": round(mc_count / total_kmers_all, 6) if total_kmers_all else 0.0,
         }
+        global_top = [
+            {"kmer": km, "count": c, "frequency": round(c / total_kmers_all, 6)}
+            for km, c in global_counter.most_common(top_n)
+        ] if total_kmers_all else []
         return PluginResult.success(
-            {"k": k, "results": results, "summary": summary}, plugin=self.name
+            {"k": k, "results": results, "summary": summary, "global_top": global_top},
+            plugin=self.name,
         )

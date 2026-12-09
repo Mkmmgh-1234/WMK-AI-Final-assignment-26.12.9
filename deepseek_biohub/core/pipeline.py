@@ -46,6 +46,7 @@ class StepRecord:
     plugin: str
     label: str
     params: dict[str, Any]
+    input_map: dict[str, dict[str, Any]]
     result: PluginResult
     attempts: int
     elapsed_ms: float
@@ -152,6 +153,7 @@ class Pipeline:
                     plugin=step.plugin,
                     label=step.label,
                     params=params,
+                    input_map=dict(step.input_map),
                     result=result,
                     attempts=attempts_counter["n"],
                     elapsed_ms=round(elapsed_ms, 3),

@@ -44,7 +44,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "report_formats": ["markdown", "html"],
     },
     "viz": {
-        "palette": ["#4C78A8", "#F58518", "#54A24B", "#E45756", "#72B7B2", "#B279A2"],
+        "palette": ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300"],
         "dpi": 150,
     },
 }
