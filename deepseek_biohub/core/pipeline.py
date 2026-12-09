@@ -109,10 +109,31 @@ class Pipeline:
         records: list[StepRecord] = []
         for index, step in enumerate(self._steps):
             params = dict(step.params)
-            # 解析上游绑定
+            # 解析上游绑定；绑定错误直接标记该步骤失败（无需重试）
+            binding_error: str | None = None
             for param, binding in step.input_map.items():
-                source = records[binding["from"]]
-                params[param] = _resolve_path(source.result.data, binding["path"])
+                try:
+                    source = records[binding["from"]]
+                    params[param] = _resolve_path(source.result.data, binding["path"])
+                except Exception as exc:  # noqa: BLE001 —— 绑定失败给出明确说明
+                    binding_error = (
+                        f"参数绑定失败 {param} ← step{binding.get('from')}.{binding.get('path')}：{exc}"
+                    )
+                    break
+            if binding_error is not None:
+                records.append(
+                    StepRecord(
+                        index=index,
+                        plugin=step.plugin,
+                        label=step.label,
+                        params=params,
+                        input_map=dict(step.input_map),
+                        result=PluginResult.failure(binding_error, degraded=True),
+                        attempts=1,
+                        elapsed_ms=0.0,
+                    )
+                )
+                continue
 
             plugin_cls = self._registry.get(step.plugin)
             plugin = plugin_cls()
