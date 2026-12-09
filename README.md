@@ -3,6 +3,14 @@
 基于 **DeepSeek Harness 插件机制** 的生物信息学工作平台。输入一句自然语言指令，即可自动完成
 「插件选择 → 多插件串联 → 结果校验 → 可视化 → 报告生成」的完整分析流程。
 
+## 仓库地址
+
+- 仓库 URL：https://github.com/Mkmmgh-1234/WMK-AI-Final-assignment-26.12.9
+
+```bash
+git clone https://github.com/Mkmmgh-1234/WMK-AI-Final-assignment-26.12.9.git
+```
+
 ## 特性
 
 - 🧩 **统一插件基类 + 注册机制**：`BioPlugin` 基类 + `PluginRegistry` 自动发现，插件即插即用；
