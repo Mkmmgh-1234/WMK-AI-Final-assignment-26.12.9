@@ -1,0 +1,10 @@
+# DeepSeekBioHub —— 运行时依赖
+# 安装：pip install -r requirements.txt
+numpy>=1.26
+matplotlib>=3.8
+pandas>=2.1
+PyYAML>=6.0
+plotly>=5.20
+
+# 测试依赖（可选，运行 pytest 时安装）
+pytest>=8.0

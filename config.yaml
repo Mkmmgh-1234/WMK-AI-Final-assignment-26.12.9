@@ -1,0 +1,52 @@
+# ============================================================
+# DeepSeekBioHub 全局配置文件
+# 所有参数均可用环境变量 / 命令行参数覆盖（优先级：CLI > 配置 > 默认）
+# ============================================================
+
+app:
+  name: DeepSeekBioHub
+  version: 0.1.0
+  language: zh              # 报告 / 提示语言：zh | en
+
+# 结果校验层
+validation:
+  strict_schema: true       # 是否严格执行 JSON Schema 校验
+  numeric_ranges:           # 数值合理性边界（越界即判定校验失败）
+    gc_content: [0.0, 1.0]  # GC 含量必须落在 [0,1]
+    frequency: [0.0, 1.0]   # 各类频率必须落在 [0,1]
+    count: [0, 1000000000]  # 计数必须为非负
+    length: [0, 1000000000] # 序列长度必须为非负
+
+# 失败重试 / 降级策略
+retry:
+  max_attempts: 3           # 最大尝试次数（含首次）
+  backoff_seconds: 0.2      # 每次重试之间的退避基数（指数退避）
+  degrade_on_failure: true  # 重试耗尽后是否降级返回（否则抛错）
+
+# 插件默认参数
+plugins:
+  default_k: 3              # k-mer 默认 k 值
+  orf_min_length: 90        # ORF 最短长度（核苷酸）
+  orf_start_codons: ["ATG"]
+  orf_stop_codons: ["TAA", "TAG", "TGA"]
+  motif_window: 100         # 基序扫描的上下文窗口
+
+# 自然语言解析
+nl:
+  engine: rule-based        # rule-based | llm
+  llm:
+    api_base: https://api.deepseek.com
+    model: deepseek-chat
+    api_key_env: DEEPSEEK_API_KEY
+
+# 输出 / 报告
+output:
+  report_dir: output/reports   # 报告输出目录
+  chart_dir: output/charts     # 图表输出目录
+  chart_formats: [png, html]   # 图表格式：至少 png + html
+  report_formats: [markdown, html]
+
+# 可视化主题
+viz:
+  palette: ["#4C78A8", "#F58518", "#54A24B", "#E45756", "#72B7B2", "#B279A2"]
+  dpi: 150
